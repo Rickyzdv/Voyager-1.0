@@ -1,0 +1,6 @@
+{
+  "title": "Trip editado desde PUT",
+  "description": "Probando actualización de título, descripción, tags y budget.",
+  "tags": "Japan,Updated",
+  "budget_level": "$$$"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Trip con fechas",
+  "description": "Probando duration_days",
+  "start_date": "2025-04-01T00:00:00Z",
+  "end_date": "2025-04-05T00:00:00Z",
+  "tags": "Test,Fechas",
+  "budget_level": "$$"
+}

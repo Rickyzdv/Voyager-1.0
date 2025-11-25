@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: voyager-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: voyager
+    ports:
+      - "5432:5432"
+    volumes:
+      # Volumen de datos de Postgres (nuevo volumen gestionado por compose)
+      - postgres-data:/var/lib/postgresql/data
+      # Scripts iniciales (los de tu carpeta voyager1.0/db)
+      - ./db:/docker-entrypoint-initdb.d
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: voyager-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres        # 👈 el backend se conecta al servicio 'postgres'
+      DB_PORT: "5432"
+      DB_USER: voyager_user
+      DB_PASSWORD: voyager123
+      DB_NAME: voyager
+      DB_SSLMODE: disable
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      # 👇 Ajusta esta ruta si tu carpeta del front se llama diferente
+      context: ./voyager-frontend
+      dockerfile: Dockerfile
+    container_name: voyager-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    environment:
+      # OJO: esto lo usa Next en el build, pero el navegador siempre
+      # debe hablar con el backend expuesto en localhost:8080
+      NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080"
+
+volumes:
+  postgres-data:

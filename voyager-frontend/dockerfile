@@ -1,0 +1,40 @@
+# ===== STAGE 1: build =====
+FROM node:20-alpine AS builder
+
+# Carpeta de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiamos package.json y package-lock.json / pnpm-lock / yarn.lock
+COPY package*.json ./
+
+# Instalamos dependencias (modo producción)
+RUN npm install
+
+# Copiamos el resto del proyecto (src, public, etc.)
+COPY . .
+
+# IMPORTANTE: API del backend vista desde el navegador (host)
+# Si ya tienes .env.local con esto, puedes omitir esta línea
+ENV NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+
+# Compilamos el proyecto en modo producción
+RUN npm run build
+
+# ===== STAGE 2: runtime =====
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copiamos solo lo necesario desde el builder
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/.next .next
+COPY --from=builder /app/public public
+
+# Instalamos dependencias de producción
+RUN npm install --omit=dev
+
+# Puerto en el que Next va a correr
+EXPOSE 3000
+
+# Comando de arranque: servidor Next en producción
+CMD ["npm", "start"]

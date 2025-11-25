@@ -1,0 +1,8 @@
+{
+  "title": "Test con filtros",
+  "description": "Probando tags, budget y duración",
+  "start_date": "2025-04-01T00:00:00Z",
+  "end_date": "2025-04-04T00:00:00Z",
+  "tags": "Japan,Food,Nature",
+  "budget_level": "$$"
+}

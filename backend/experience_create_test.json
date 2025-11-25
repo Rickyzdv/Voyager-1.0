@@ -1,0 +1,6 @@
+{
+  "place_id": 2,
+  "title": "Probando update desde API",
+  "content": "Esta experiencia es solo para probar el endpoint PUT.",
+  "rating": 5
+}

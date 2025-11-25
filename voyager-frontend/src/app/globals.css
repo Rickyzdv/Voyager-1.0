@@ -1,0 +1,1611 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap');
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f5f5f5;
+  padding-top: 50px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.hero,
+.section {
+  scroll-margin-top: 80px;
+}
+
+.section {
+  padding: 32px 0;
+}
+
+.section.alt {
+  background: #fff;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.section-text {
+  color: #555;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #1c1f24;
+  border-bottom: 3px solid #0a84ff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* contenedor principal */
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 28px;
+  gap: 16px;
+}
+
+/* Home (izquierda) */
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #272b31;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover para HOME */
+.brand:hover {
+  background: #32373f;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  transition: 0.2s ease;
+}
+
+/* zona central de enlaces */
+.nav-links {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* enlaces del centro */
+.nav-links a {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+
+/* hover normal para Explore / Trips / Community / Contact */
+.nav-links a:hover:not([href="/logout"]) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f9fafb;
+  transform: translateY(-1px);
+}
+
+/* Botón Log out (derecha) con estilo pill tipo Home */
+.logout-link {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #272b31;          /* mismo tono que Home */
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+/* Asegura que el visited no se haga morado */
+.logout-link:visited {
+  color: #ffffff;
+}
+
+/* Hover rojo para indicar acción de cierre de sesión */
+.logout-link:hover {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  padding: 0;
+  background: #fff;
+}
+
+.hero .container {
+  max-width: 100%;
+  padding: 0;
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  height: 95vh;
+  object-fit: cover;
+  border: none;
+  border-radius: 0;
+}
+
+.hero-title,
+.hero-text,
+.hero-buttons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.hero-title {
+  top: 35%;
+  font-size: 46px;
+  margin: 0;
+  color: #fff;
+}
+
+.hero-text {
+  top: 45%;
+  margin: 0;
+  color: #e8f0ff;
+}
+
+.hero-title,
+.hero-text {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-buttons {
+  top: 52%;
+}
+
+.hero-buttons .btn + .btn {
+  margin-left: 8px;
+}
+
+/* Mejora visual de los botones del hero */
+.hero-buttons .btn {
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 15px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Botón outline mucho más visible sobre la foto */
+.hero-buttons .btn.outline {
+  background: rgba(0, 0, 0, 0.55);   /* fondo oscuro translúcido */
+  color: #f9fafb;                    /* texto blanco */
+  border-color: #f9fafb;             /* borde blanco */
+}
+
+/* Hover específico para que no herede el hover global */
+.hero-buttons .btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.hero-buttons .btn.outline:hover {
+  background: #f9fafb;
+  color: #0a84ff;
+  border-color: #f9fafb;
+}
+
+/* =========================================================
+   BOTONES GENERALES
+   ========================================================= */
+.btn {
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn.outline {
+  background: transparent;
+  color: #0a84ff;
+  border: 1px solid #0a84ff;
+}
+
+.btn.small {
+  background: #0a84ff;
+  border: none;
+}
+
+/* =========================================================
+   EXPLORE SECTION + MAP
+   ========================================================= */
+#explore {
+  background: #eeeeee;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 40px 0;
+}
+
+#explore h2 {
+  font-size: 30px;
+  margin: 0 0 6px 0;
+  color: #1f2937;
+}
+
+#explore .section-text {
+  color: #6b7280;
+  margin: 0 0 18px 0;
+}
+
+.map-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.map-viewport {
+  height: 420px;
+  width: 100%;
+}
+
+/* ----- MARKERS (Leaflet custom) ----- */
+/* Variante 1: badge emoji (por si la usas en algún momento) */
+.marker-emoji {
+  background: transparent;
+  border: none;
+}
+
+.marker-emoji-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #272b31;
+  color: #f9fafb;
+  font-size: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Variante 2: círculo con contador (la que estás usando) */
+.marker-circle {
+  background: transparent;
+  border: none;
+}
+
+.marker-circle-inner {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9fafb;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.marker-circle-total {
+  transform: translateY(1px);
+}
+
+/* Badges dentro del popup de los markers */
+.popup-counts {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.popup-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.popup-badge.trips {
+  background: rgba(10, 132, 255, 0.12);
+  color: #0a84ff;
+  border: 1px solid rgba(10, 132, 255, 0.3);
+}
+
+.popup-badge.photos {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+/* ----- EXPLORE: MAPA ILUSTRACIÓN (por si lo usas en otra parte) ----- */
+.worldmap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/7; /* mantiene proporción responsive */
+  background: #e9eef3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 28px;
+}
+
+.worldmap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+}
+
+.hotspot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #0a84ff;
+  box-shadow: 0 6px 14px rgba(10, 132, 255, 0.35);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.spot-tooltip {
+  position: absolute;
+  min-width: 240px;
+  max-width: 320px;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
+
+.spot-tooltip img {
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.spot-tooltip .tip-body h4 {
+  margin: 0 0 4px;
+}
+
+.spot-tooltip .tip-body p {
+  margin: 0 0 8px;
+  color: #666;
+}
+
+/* =========================================================
+   EXPLORE: POPULAR NOW (versión mejorada)
+   ========================================================= */
+.subhead {
+  margin: 32px 0 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+/* Título de la sección Popular Now dentro de Explore */
+#explore .subhead {
+  margin-top: 32px;     /* separa bien del mapa */
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+/* Contenedor horizontal SOLO para Explore */
+#explore .strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 6px;     /* un pelín de padding horizontal */
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+/* El mapa se separa un poco del heading */
+#explore .map-frame {
+  margin-bottom: 24px;
+}
+
+
+
+/* tarjeta individual */
+.tile {
+  flex: 0 0 280px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  scroll-snap-align: start;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* hover con levitación */
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
+}
+
+/* contenedor de la imagen para poder poner el badge */
+.tile-image-wrap {
+  position: relative;
+}
+
+.tile-image-wrap img {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* badge de ranking (#1, #2, #3) */
+.tile-rank {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f9fafb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* contenido de texto */
+.tile-body h4 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  color: #111827;
+}
+
+.tile-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.tile-meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* =========================================================
+   CARDS GENERALES (si las usas en alguna sección)
+   ========================================================= */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 300px;
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.card-info {
+  margin: 0 0 10px 0;
+  color: #666;
+}
+
+.post .post-text {
+  color: #555;
+}
+
+/* =========================================================
+   TRIPS (bloques simples)
+   ========================================================= */
+.trip {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.trip-title {
+  margin: 0 0 6px 0;
+}
+
+.trip-text {
+  margin: 0 0 8px 0;
+  color: #555;
+}
+
+.day-list {
+  margin: 0 0 0 18px;
+}
+
+/* =========================================================
+   TRIPS: Top itineraries (carrusel)
+   ========================================================= */
+.trips-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+}
+
+.chip.active {
+  border-color: #0a84ff;
+  color: #0a84ff;
+  background: #eef6ff;
+}
+
+/* Contenedor del carrusel */
+.trip-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0;
+}
+
+/* Scrollbar más delgadito */
+.trip-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.trip-carousel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+}
+
+/* Lista horizontal de tarjetas */
+.trip-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0;
+}
+
+.itinerary-card {
+  flex: 0 0 320px;
+  max-width: 320px;
+  min-width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .itinerary-card {
+    flex: 0 0 260px;
+    max-width: 260px;
+    min-width: 260px;
+  }
+}
+
+.it-img {
+  width: 100%;
+  height: 220px;      /* altura fija de la imagen del trip */
+  object-fit: cover;
+  display: block;
+}
+
+.it-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.it-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.it-title {
+  margin: 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.it-meta {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.it-tags {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.it-tags span {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+}
+
+.badge {
+  background: #0a84ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.itinerary-panel {
+  scroll-margin-top: 90px;
+  
+  /* Animación */
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.itinerary-panel.open {
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+
+.itinerary-panel:target {
+  display: block;
+}
+
+.it-panel-inner {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  padding: 16px 18px;
+  margin-top: 14px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.it-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.it-panel-head h3 {
+  margin: 0;
+}
+
+.close-link {
+  text-decoration: none;
+  font-weight: 700;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.close-link:hover {
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.it-panel-meta {
+  margin: 0 0 8px 0;
+  color: #6b7280;
+}
+
+.it-panel-notes {
+  margin-top: 10px;
+  color: #4b5563;
+}
+
+/* ====== COMBO / AUTOCOMPLETE DESTINATION ====== */
+.combo {
+  position: relative;
+}
+
+.combo-input {
+  /* reutiliza .input, aquí solo nos aseguramos que tenga borde redondeado normal */
+  border-radius: 8px;
+}
+
+.combo-list {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2px;
+  padding: 4px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.combo-option {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.combo-option-main {
+  color: #111827;
+}
+
+.combo-option:hover {
+  background: #f3f4f6;
+}
+
+/* ====== IMAGE UPLOAD PREVIEW ====== */
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.image-upload input[type="file"] {
+  font-size: 14px;
+}
+
+.image-preview {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+  width: 140px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================================================
+   ALL TRIPS PAGE (grid completa)
+   ========================================================= */
+.trip-grid.full-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  margin-bottom: 48px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Que las tarjetas llenen la altura de la celda */
+.trip-grid.full-grid .itinerary-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenido interno también en columna */
+.trip-grid.full-grid .it-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* El botón queda “pegado” abajo de cada card */
+.trip-grid.full-grid .it-body .btn.small {
+  margin-top: auto;
+}
+
+/* =========================================================
+   COMMUNITY (galería de fotos)
+   ========================================================= */
+.gallery {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-auto-rows: 220px;
+  gap: 14px;
+}
+
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+}
+
+.photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card.featured {
+  grid-row: span 2; /* la #1 ocupa 2 filas */
+}
+
+.p-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #0a84ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.p-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  color: #fff;
+}
+
+.p-overlay h4 {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+}
+
+.p-overlay p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.photo-card a {
+  display: block;
+  height: 100%;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+/* ----- Lightbox :target (sin JS) ----- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: none;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox:target {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(1000px, 90vw);
+  max-height: 72vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.lb-caption {
+  max-width: min(1000px, 90vw);
+  background: #fff;
+  color: #111;
+  border-radius: 12px;
+  margin-top: 10px;
+  padding: 14px 16px;
+}
+
+.lb-caption h3 {
+  margin: 0 0 4px 0;
+}
+
+.lb-caption p {
+  margin: 0 0 6px 0;
+  color: #374151;
+}
+
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  text-decoration: none;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 10px;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+.lb-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Autocomplete dropdown (Community / Trips) ===== */
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  margin: 4px 0 0;
+  padding: 4px 0;
+
+  list-style: none;              /* 👈 sin bullets */
+  background: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.autocomplete-item {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  color: #111827;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.autocomplete-item:hover {
+  background-color: #f3f4f6;
+}
+
+.section.community-bg {
+  background: #eeeeee; /* mismo color que Explore */
+}
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+.contact-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  padding: 18px;
+}
+
+@media (max-width: 900px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #374151;
+}
+
+.hint {
+  color: #6b7280;
+}
+
+.input,
+.textarea {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.15);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check input {
+  transform: translateY(1px);
+}
+
+.meta {
+  color: #6b7280;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .meta {
+    justify-self: start;
+  }
+}
+
+.contact-info {
+  border-left: 1px dashed #e5e7eb;
+  padding-left: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .contact-info {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px dashed #e5e7eb;
+    padding-top: 12px;
+  }
+}
+
+.ci-block h4 {
+  margin: 0 0 6px 0;
+}
+
+.ci-link {
+  color: #0a84ff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.ci-note {
+  margin: 4px 0 0 0;
+  color: #6b7280;
+}
+
+.socials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.socials a {
+  color: #111827;
+  text-decoration: none;
+}
+
+.socials a:hover {
+  text-decoration: underline;
+}
+
+.ci-block.muted {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+.ci-privacy {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  background: #2b2119;
+  color: #fff;
+}
+
+.footer .container {
+  padding: 14px 16px;
+  text-align: center;
+}
+
+/* =========================================================
+   LIKES (botón corazón, etc.)
+   ========================================================= */
+.badge.liked {
+  background-color: rgba(255, 0, 0, 0.1);
+}
+
+.like-button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #64748b;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35);
+  background-color: #fff;
+}
+
+.like-button.liked {
+  color: #f43f5e;
+}
+
+
+/* =========================================================
+   AUTH PAGES (login / signup)
+   ========================================================= */
+
+/* =========================================================
+   AUTH PAGES (login / signup)
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  margin-top: -50px;          /* tapa el padding-top del body */
+  padding: 50px 0 40px;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 0% 0%, #1d4ed8 0, #0b1120 40%, #020617 100%);
+  color: #e5e7eb;
+}
+
+.auth-page .container {
+  max-width: 920px;
+}
+
+/* Tarjeta principal */
+.auth-card {
+  background: rgba(15, 23, 42, 0.98); /* casi negro azulado */
+  color: #f9fafb;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.9);
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+  gap: 20px;
+}
+
+/* Columna izquierda (login) */
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid rgba(31, 41, 55, 0.9);
+  padding-right: 18px;
+}
+
+.auth-main .subhead {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9ca3af;       /* gris claro sobre fondo oscuro */
+}
+
+.auth-title {
+  margin: 4px 0 0;
+  font-size: 26px;
+}
+
+.auth-subtitle {
+  margin: 4px 0 10px;
+  color: #d1d5db;
+}
+
+/* Columna derecha (registro) */
+.auth-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 16px;
+}
+
+.auth-aside h3 {
+  margin: 4px 0 0;
+}
+
+.auth-aside-text {
+  margin: 0;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* Formularios */
+.auth-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.auth-card .field label {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+/* inputs “dark mode” dentro de la tarjeta */
+.auth-card .input {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #f9fafb;
+}
+
+.auth-card .input::placeholder {
+  color: #6b7280;
+}
+
+.auth-card .input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* Botones */
+.auth-btn {
+  width: 100%;
+  margin-top: 6px;
+  background: #3b82f6; /* azul principal */
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.auth-btn:hover {
+  background: #2563eb;
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px rgba(37, 99, 235, 0.65);
+}
+
+.auth-btn.secondary {
+  background: #020617;
+  border: 1px solid #1f2937;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.75);
+}
+
+.auth-btn.secondary:hover {
+  background: #0b1120;
+}
+
+/* Mensajes */
+.auth-error {
+  color: #f97373;
+  margin: 0;
+  font-size: 13px;
+}
+
+.auth-demo,
+.auth-api-url {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Responsivo */
+@media (max-width: 880px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+    padding: 20px 18px 22px;
+  }
+
+  .auth-main {
+    border-right: none;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+
+  .auth-aside {
+    padding-left: 0;
+    padding-top: 10px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BASE (container / section)
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .section {
+    padding: 28px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .section {
+    padding: 24px 0;
+  }
+}
+
+/* =========================================================
+   NAVBAR – RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .nav .container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 16px;
+  }
+
+  .nav-links {
+    order: 3;                /* links bajan debajo del brand/logout */
+    flex-basis: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .logout-link {
+    order: 2;                /* queda a la derecha del brand */
+  }
+}
+
+@media (max-width: 640px) {
+  .nav .container {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 18px;
+    padding: 4px 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    padding: 5px 8px;
+    margin: 2px 4px;
+  }
+
+  .logout-link {
+    padding: 6px 14px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   HERO – RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .hero-image {
+    height: 75vh;
+  }
+
+  .hero-title {
+    top: 32%;
+    font-size: 38px;
+  }
+
+  .hero-text {
+    top: 43%;
+  }
+
+  .hero-buttons {
+    top: 54%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-image {
+    height: 68vh;
+  }
+
+  .hero-title {
+    top: 30%;
+    font-size: 30px;
+    padding: 0 16px;
+  }
+
+  .hero-text {
+    top: 40%;
+    font-size: 14px;
+    padding: 0 20px;
+  }
+
+  .hero-buttons {
+    top: 52%;
+  }
+
+  .hero-buttons .btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-image {
+    height: 60vh;
+  }
+
+  .hero-title {
+    top: 28%;
+    font-size: 24px;
+  }
+
+  .hero-text {
+    top: 38%;
+  }
+
+  .hero-buttons {
+    top: 52%;
+  }
+}
+
