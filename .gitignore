@@ -1,0 +1,12 @@
+# Local environment variables (never commit real credentials)
+.env
+**/.env
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+
+# OS / editor
+.DS_Store
+.vscode/

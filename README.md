@@ -59,6 +59,20 @@ The database is initialized automatically with the scripts in `db/` (roles, sche
 
 > The credentials in `docker-compose.yml` are for local development only.
 
+To run the backend outside Docker, copy `backend/.env.example` to `backend/.env` and fill in your values.
+
+## Repository layout
+
+```
+├── backend/            # Go REST API
+├── voyager-frontend/   # Next.js app
+├── db/                 # Init scripts loaded by Postgres on first start
+├── dev/
+│   ├── sql/            # Extra seeds and database backups used during development
+│   └── requests/       # Sample JSON request bodies for testing the API
+└── docker-compose.yml
+```
+
 ## Main API endpoints
 
 | Method | Endpoint | Description |
